@@ -12,7 +12,8 @@ function push(room) {
 }
 function schedule(room) {
   clearTimeout(room.timer);
-  if (room.phase === 'night') room.timer = setTimeout(() => { G.endNight(room); push(room); }, Math.max(0, room.game.deadline-Date.now()));
+  const end = room.phase === 'night' ? G.endNight : room.phase === 'vote' && room.game.deadline ? G.endVote : room.phase === 'quest' && room.game.deadline ? G.endQuest : null;
+  if (end) room.timer = setTimeout(() => { end(room); push(room); }, Math.max(0, room.game.deadline-Date.now()));
 }
 const find = (code, token) => { const room = rooms.get(String(code)); return [room, room && typeof token==='string' && room.players.find(p=>p.token===token)]; };
 function drop(id) { for (const res of streams.get(id) || []) res.end(); streams.delete(id); }
@@ -35,9 +36,9 @@ function api(route, m) {
   const host = room.players.find(p=>p.id===room.host);
   let changed = m.type !== 'ping';
   if (host && host !== me && !host.online && now-host.seen > 60000) { room.host = me.id; changed = true; } // 房主掉线超过一分钟自动转移
-  const before = room.phase, old = room.players.map(p=>p.id);
+  const old = room.players.map(p=>p.id);
   G.act(room, me, m);
-  if (room.phase !== before) schedule(room);
+  if (m.type !== 'ping') schedule(room);
   if (changed) push(room);
   for (const id of old) if (!room.players.some(p=>p.id===id)) drop(id);
   if (!room.players.length) rooms.delete(room.code);

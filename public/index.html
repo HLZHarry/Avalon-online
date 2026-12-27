@@ -25,6 +25,7 @@ label{display:grid;gap:6px;font-size:14px;color:var(--dim)}label input{color:var
 .table{position:relative;width:min(100%,400px);aspect-ratio:1;margin:0 auto}
 .wood{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 40% 30%,#82404f,var(--wood) 60%,#4c202d);box-shadow:0 0 0 5px #3a1721,0 10px 0 4px #190a11;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:8px}
 .time{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}.time:empty{display:none}
+.cd .qs{display:none}.cd .time{font:900 min(36vw,140px)/1 "Songti SC","Noto Serif CJK SC",serif;animation:pop .3s}@keyframes pop{from{transform:scale(1.5);opacity:.3}}
 .qs{display:flex;gap:5px}.q{width:33px;height:40px;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);background:#3a1721;display:grid;place-content:center;font-weight:700;padding-bottom:7px;line-height:1.05}
 .q small{font-size:9px;font-weight:600}.q.w{background:var(--good);color:#071c36}.q.l{background:var(--evil);color:#330500}.q.now{background:var(--go);color:#2b0f18}
 .seat{position:absolute;transform:translate(-50%,-50%);width:68px;min-height:62px;padding:0;background:none;display:grid;justify-items:center;gap:2px;border-radius:10px;font-size:13px;line-height:1.2}
@@ -33,6 +34,7 @@ label{display:grid;gap:6px;font-size:14px;color:var(--dim)}label input{color:var
 .seat.team i{background:var(--go);color:#2b0f18;border-color:var(--go)}.seat.e i{border-color:var(--evil);box-shadow:0 0 0 2px var(--evil)}.seat.g i{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
 .seat.off{opacity:.45}.seat b{position:absolute;right:-9px;bottom:-5px;font:700 11px/1 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;padding:3px 5px;border-radius:8px;background:var(--line);color:var(--ink)}
 .seat b.y{background:var(--good);color:#071c36}.seat b.n{background:var(--evil);color:#330500}.seat b.c{right:auto;left:-9px;top:-6px;bottom:auto;background:#fff;color:#2b0f18}
+.seat b.f{right:auto;left:-10px;background:#8ff0e0;color:#06332c}.seen{color:#8ff0e0}
 .say{text-align:center;display:grid;gap:4px}.last{background:var(--up);border-radius:12px;padding:10px 14px;text-align:center;font-size:15px}
 .pill{display:inline-block;background:var(--up);border-radius:20px;padding:4px 11px;font-size:14px}.pill.e{color:var(--evil)}.pill.g{color:var(--good)}.pills{display:flex;flex-wrap:wrap;gap:6px}
 .list{display:grid;gap:6px}.list>div{display:flex;align-items:center;gap:10px;background:var(--up);border-radius:12px;padding:4px 6px 4px 14px;min-height:48px}.list span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -40,7 +42,15 @@ label{display:grid;gap:6px;font-size:14px;color:var(--dim)}label input{color:var
 .card.g{background:#173a66;border-color:var(--good)}.card.e{background:#6d1720;border-color:var(--evil)}.card svg{width:96px;height:112px}.card h2{font-size:38px}
 .card .names{font-size:22px;font-weight:700;line-height:1.4}
 dialog{border:0;padding:16px;margin:auto;width:min(100vw - 24px,440px);max-height:88dvh;overflow:auto;border-radius:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0d0509d9}
-.h{padding:10px 0;border-top:1px solid var(--line);font-size:15px;display:grid;gap:3px}
+.lh{position:sticky;top:-16px;margin:-16px -16px 6px;padding:12px 16px;background:var(--bg);z-index:1}
+summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:7px;height:7px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 4px 0 2px}details[open]>summary::before{transform:rotate(45deg)}
+summary>b{margin-left:auto;flex:none;font-size:13px;padding:2px 9px;border-radius:20px;background:var(--line)}summary>b.y{background:var(--good);color:#071c36}summary>b.n{background:var(--evil);color:#330500}
+.lq{border-top:1px solid var(--line)}.lq>summary{font-size:18px}.tree{margin:0 0 14px 5px;padding-left:12px;border-left:2px solid var(--line);display:grid;gap:8px}
+.lc{background:var(--up);border-radius:12px;padding:2px 12px}.car{display:grid;padding:6px 0;line-height:1.35}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;margin:4px 0 12px;font-size:14px}dt{color:var(--dim);padding-top:2px;white-space:nowrap}dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}em{font-style:normal;padding:2px 8px;border-radius:7px;background:var(--line)}em.t{background:var(--go);color:#2b0f18}em.y{background:#1d4374;color:#cfe4ff}em.n{background:#6d1f22;color:#ffd6d0}
+.res{font-size:15px;padding:4px 0}
 #toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:#fff;color:#2b0f18;padding:10px 16px;border-radius:12px;font-weight:600;width:max-content;max-width:88vw;z-index:9}#toast:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main id="app"></main><dialog id="dlg"></dialog><div id="toast" role="status"></div>
@@ -52,7 +62,7 @@ const BAD=['morgana','assassin','mordred','oberon','minion'];
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
-let S=null,es=null,skew=0,show=false,busy=false,target=null,size=8,sess=null,tt;
+let lockT=0,S=null,es=null,skew=0,show=false,busy=false,target=null,size=8,sess=null,tt;
 try{sess=JSON.parse(store.get('avalon'))}catch{}
 const invited=(new URLSearchParams(location.search).get('r')||'').replace(/\D/g,'').slice(0,4);
 if(invited&&sess&&sess.code!==invited)sess=null;
@@ -73,7 +83,7 @@ function quit(msg){es?.close();es=null;S=null;sess=null;store.set('avalon',null)
 function connect(){
   es?.close();if(!sess)return;
   es=new EventSource(`/api/stream?code=${sess.code}&token=${sess.token}`);
-  es.onmessage=e=>{const n=JSON.parse(e.data);skew=n.now-Date.now();if(S?.phase!==n.phase){show=false;target=null;if(dlg.open)dlg.close()}S=n;draw()};
+  es.onmessage=e=>{const n=JSON.parse(e.data);skew=n.now-Date.now();const chg=S?.phase!==n.phase,keepLog=dlg.open&&dlg.dataset.log&&n.history;if(chg){if(n.phase==='quest'&&S){lockT=Date.now()+1500;setTimeout(()=>S&&draw(),1550)}show=false;target=null;if(dlg.open&&!keepLog)dlg.close()}if((n.phase==='vote'||n.phase==='quest')&&n.deadline&&(chg||!S?.deadline)&&dlg.open)dlg.close();const more=S?.history?.length!==n.history?.length||chg;S=n;draw();if(keepLog&&more&&dlg.open)log()};
   es.onerror=()=>{if(es?.readyState===2)act('ping',{},true)};
 }
 async function enter(route,m){
@@ -109,14 +119,16 @@ function lobby(){
   <div class="stack"><span class="dim">人数</span><div class="seg">${[6,7,8,9,10].map(x=>`<button ${d||(x<S.players.length?'disabled':'')} class="${x===S.size?'on':''}" data-do="cfgSize" data-v="${x}">${x}</button>`).join('')}</div>
   <span class="dim">每轮讨论倒计时</span><div class="seg">${[[120,'2 分'],[180,'3 分'],[300,'5 分'],[0,'不限']].map(([x,t])=>`<button ${d} class="${x===S.talk?'on':''}" data-do="talk" data-v="${x}">${t}</button>`).join('')}</div>
   ${S.maxExtra?`<span class="dim">特殊坏人（最多 ${S.maxExtra} 个）</span><div class="seg">${['mordred','oberon'].map(x=>`<button ${d} class="${S.extra.includes(x)?'on':''}" data-do="extra" data-v="${x}">${ROLE[x][0]}</button>`).join('')}</div>`:''}
+  <span class="dim">湖中女神（建议 7 人以上再开）</span><div class="seg">${[[1,'开'],[0,'关']].map(([x,t])=>`<button ${d} class="${!!x===S.lady?'on':''}" data-do="lady" data-v="${x}">${t}</button>`).join('')}</div>
   <span class="dim">这局的身份</span>${pills(S.roleList)}</div>
   <div class="foot">${h?`<button class="main" data-do="start" ${left?'disabled':''}>${left?`还差 ${left} 人`:'发牌开始'}</button>`:`<p class="last">${left?`还差 ${left} 人`:'人齐了，等房主发牌'}</p>`}<button data-do="leave">退出房间</button></div>`;
 }
+const seen=()=>(S.ladySeen||[]).map(c=>`女神查验：${name(c.id)} 是${c.evil?'坏人':'好人'}`).join('<br>');
 function roleCard(){
   const [n,t]=ROLE[S.role],e=S.evil,k=S.knows;
   const lab=S.role==='merlin'?'坏人是':S.role==='percival'?'梅林和莫甘娜在这两人里':'你的坏人同伴';
   const note=S.role==='merlin'&&S.roleList.includes('mordred')?'还有莫德雷德藏着，你看不到':e&&S.role!=='oberon'&&S.roleList.includes('oberon')?'还有奥伯伦，你们互相不认识':'';
-  return `<div class="card ${e?'e':'g'}">${shield(e)}<div><p>${e?'坏人阵营':'好人阵营'}</p><h2>${n}</h2></div><p>${t}</p>${k.length?`<div><p>${lab}</p><p class="names">${names(k)}</p></div>`:''}${note?`<p>${note}</p>`:''}</div>`;
+  return `<div class="card ${e?'e':'g'}">${shield(e)}<div><p>${e?'坏人阵营':'好人阵营'}</p><h2>${n}</h2></div><p>${t}</p>${k.length?`<div><p>${lab}</p><p class="names">${names(k)}</p></div>`:''}${note?`<p>${note}</p>`:''}${seen()?`<p>${seen()}</p>`:''}</div>`;
 }
 function night(){
   const ok=S.done.includes(S.me);
@@ -127,47 +139,70 @@ function night(){
 function board(){
   const n=S.players.length,mi=S.players.findIndex(p=>p.id===S.me),lead=S.leader===S.me,ph=S.phase,end=ph==='end';
   const prev=S.last?.kind==='vote'&&(ph==='team'||ph==='quest'||end)?S.history.at(-1)?.votes:null;
-  const can=ph==='team'&&lead||ph==='assassin'&&S.assassin===S.me;
+  const can=ph==='team'&&lead||ph==='assassin'&&S.assassin===S.me||ph==='lady'&&S.ladyHolder===S.me;
   const seats=S.players.map((p,i)=>{
     const a=Math.PI/2+(i-mi)*2*Math.PI/n,x=50+41.5*Math.cos(a),y=50+42*Math.sin(a);
     const bad=end?BAD.includes(S.roles[p.id]):S.evilIds?.includes(p.id);
     let tag=ph==='vote'||ph==='quest'&&S.done.includes(p.id)?(S.done.includes(p.id)?`<b>${ph==='vote'?'已投':'已出'}</b>`:''):prev&&p.id in prev?`<b class="${prev[p.id]?'y':'n'}">${prev[p.id]?'赞成':'反对'}</b>`:'';
     if(end&&p.id===S.target)tag='<b class="n">被刺</b>';
-    const cls=['seat',p.id===S.me?'me':'',(target===p.id||!end&&ph!=='assassin'&&S.team.includes(p.id))?'team':'',end?(bad?'e':'g'):bad?'e':'',p.online?'':'off'].join(' ');
-    return `<button class="${cls}" style="left:${x}%;top:${y}%" data-do="seat" data-v="${p.id}" ${can&&!(ph==='assassin'&&bad)?'':'disabled'} aria-label="${esc(p.name)}"><i>${esc([...p.name][0])}${!end&&p.id===S.leader&&ph!=='assassin'?'<b class="c">队长</b>':''}${tag}</i><span>${end?ROLE[S.roles[p.id]][0].replace('亚瑟的','').replace('莫德雷德的',''):esc(p.name)}</span></button>`}).join('');
-  const qs=S.quests.map((q,i)=>`<div class="q ${i<S.results.length?(S.results[i]?'w':'l'):i===S.quest&&!end&&ph!=='assassin'?'now':''}" title="第${i+1}次任务">${q}${i===3&&S.twoFails?'<small>两败</small>':''}</div>`).join('');
+    const cls=['seat',p.id===S.me?'me':'',(target===p.id||!end&&ph!=='assassin'&&ph!=='lady'&&S.team.includes(p.id))?'team':'',end?(bad?'e':'g'):bad?'e':'',p.online?'':'off'].join(' ');
+    return `<button class="${cls}" style="left:${x}%;top:${y}%" data-do="seat" data-v="${p.id}" ${can&&!(ph==='assassin'&&bad)&&!(ph==='lady'&&S.ladyPast.includes(p.id))?'':'disabled'} aria-label="${esc(p.name)}"><i>${esc([...p.name][0])}${!end&&p.id===S.leader&&ph!=='assassin'&&ph!=='lady'?'<b class="c">队长</b>':''}${!end&&p.id===S.ladyHolder?'<b class="f">女神</b>':''}${tag}</i><span>${end?ROLE[S.roles[p.id]][0].replace('亚瑟的','').replace('莫德雷德的',''):esc(p.name)}</span></button>`}).join('');
+  const qs=S.quests.map((q,i)=>`<div class="q ${i<S.results.length?(S.results[i]?'w':'l'):i===S.quest&&!end&&ph!=='assassin'&&ph!=='lady'?'now':''}" title="第${i+1}次任务">${q}${i===3&&S.twoFails?'<small>两败</small>':''}</div>`).join('');
   const need=S.quests[S.quest];let say='',foot='';
   if(ph==='team'){say=`<h2>${lead?`选 ${need} 人出任务`:`${name(S.leader)} 正在组队`}</h2><p class="dim">第 ${S.quest+1} 次任务，需要 ${need} 人${S.quest===3&&S.twoFails?'，两张失败才算失败':''}。已否决 ${S.rejects} 次，满 5 次坏人赢</p>`;
     if(lead)foot=`<button class="main" data-do="propose" ${S.team.length===need?'':'disabled'}>${S.team.length===need?'提交，开始投票':`已选 ${S.team.length}/${need}`}</button>`}
-  if(ph==='vote'){const v=S.myVote;say=`<h2>同意这支队伍吗？</h2><p>${names(S.team)}</p><p class="dim">${v===undefined?`${S.done.length}/${n} 人已投`:`你投了${v?'赞成':'反对'}，还可以改。${S.done.length}/${n} 人已投`}</p>`;
+  if(ph==='vote'){const v=S.myVote;const cd=S.deadline;say=`<h2>${cd?'马上公布，最后改票机会':'同意这支队伍吗？'}</h2><p>${names(S.team)}</p><p class="dim">${cd?`你现在投的是${v?'赞成':'反对'}`:v===undefined?`${S.done.length}/${n} 人已投`:`你投了${v?'赞成':'反对'}，还可以改。${S.done.length}/${n} 人已投`}</p>`;
     foot=`<div class="row"><button class="${v===false?'':'good'}" data-do="yes">赞成</button><button class="${v===true?'':'evil'}" data-do="no">反对</button></div>`}
-  if(ph==='quest'){const on=S.team.includes(S.me),did=S.done.includes(S.me);say=`<h2>${on&&!did?'出你的任务牌':'任务进行中'}</h2><p class="dim">${names(S.team)} 出任务，已出 ${S.done.length}/${S.team.length}</p>`;
-    if(on&&!did)foot=`<div class="row"><button class="good" data-do="succ">成功</button><button class="evil" data-do="fail">失败</button></div><p class="dim" style="text-align:center">好人只能出成功，出牌后不能改</p>`}
+  if(ph==='quest'){const on=S.team.includes(S.me),c=S.myCard,cd=S.deadline,lk=Date.now()<lockT?'disabled':'';
+    say=`<h2>${cd?(on?'马上公布，最后改牌机会':'马上公布任务结果'):on&&c===undefined?'出你的任务牌':'任务进行中'}</h2><p>${names(S.team)}</p><p class="dim">${on&&c!==undefined?`你现在出的是${c?'成功':'失败'}${cd?'':'，还可以改'}。`:''}${cd?'':`已出 ${S.done.length}/${S.team.length}`}</p>`;
+    if(on)foot=`<div class="row"><button class="${c===false?'':'good'}" data-do="succ" ${lk}>成功</button><button class="${c===true?'':'evil'}" data-do="fail" ${lk}>失败</button></div><p class="dim" style="text-align:center">好人只能出成功</p>`}
+  if(ph==='lady'){const a=S.ladyHolder===S.me;say=`<h2>${a?'用湖中女神查一个人':`${name(S.ladyHolder)} 正在使用湖中女神`}</h2><p class="dim">${a?'只有你能看到他是好人还是坏人。查完后女神交给他，拿过女神的人不能查':'查验结果只有他自己看得到，查完后女神交给被查的人'}</p>`;
+    if(a)foot=`<button class="main" data-do="inspect" ${target?'':'disabled'}>${target?`查验 ${name(target)}`:'先点一个人'}</button>`}
   if(ph==='assassin'){const a=S.assassin===S.me;say=`<h2>${a?'谁是梅林？':'刺客正在找梅林'}</h2><p class="dim">好人赢了三次任务。红圈是坏人，${a?'从好人里点一个':`由 ${name(S.assassin)} 选择`}</p>`;
     if(a)foot=`<button class="evil" data-do="stab" ${target?'':'disabled'}>${target?`刺杀 ${name(target)}`:'先点一个人'}</button>`}
   if(end){say=`<h2 style="color:var(--${S.winner})">${S.winner==='good'?'好人胜利':'坏人胜利'}</h2><p>${esc(S.reason)}</p><div class="list" style="text-align:left;margin-top:8px">${S.players.map(p=>`<div><span>${esc(p.name)}</span><span class="pill ${BAD.includes(S.roles[p.id])?'e':'g'}">${ROLE[S.roles[p.id]][0]}</span></div>`).join('')}</div>`;
     foot=S.host===S.me?'<button class="main" data-do="again">再来一局</button>':'<p class="last">等房主开下一局</p>'}
   const l=S.last,last=!l||end||ph==='vote'||ph==='assassin'?'':l.kind==='vote'?`组队${l.ok?'通过':'被否决'}：${l.yes} 赞成，${l.no} 反对`:`第 ${l.quest+1} 次任务${l.won?'成功':'失败'}，${l.fails} 张失败牌`;
+  const mine=!end&&ph!=='lady'&&S.ladyLog?.at(-1)?.by===S.me?`<p class="last seen">${name(S.ladySeen.at(-1).id)} 是${S.ladySeen.at(-1).evil?'坏人':'好人'}（只有你能看到）</p>`:'';
   return `<div class="row top"><button class="small" data-do="card">我的身份</button><span class="dim">房间 ${S.code}</span><button class="small" data-do="log">记录</button></div>
-  <div class="table"><div class="wood"><div class="time" id="time"></div><div class="qs">${qs}</div></div>${seats}</div>${last?`<p class="last">${last}</p>`:''}<div class="say">${say}</div><div class="foot">${foot}</div>`;
+  <div class="table"><div class="wood ${(ph==='vote'||ph==='quest')&&S.deadline?'cd':''}"><div class="time" id="time"></div><div class="qs">${qs}</div></div>${seats}</div>${last?`<p class="last">${last}</p>`:''}${mine}<div class="say">${say}</div><div class="foot">${foot}</div>`;
 }
 function draw(){if(!S)return;app.innerHTML=S.phase==='lobby'?lobby():S.phase==='night'?night():board();tick()}
 function tick(){const t=$('#time');if(!t||!S)return;if(!S.deadline){t.textContent='';return}
+  if(S.phase==='vote'||S.phase==='quest'){const n=String(Math.min(3,Math.max(1,Math.ceil((S.deadline-Date.now()-skew)/1000))));if(t.textContent!==n){t.textContent=n;t.style.animation='none';t.offsetWidth;t.style.animation=''}return}
   const s=Math.max(0,Math.ceil((S.deadline-Date.now()-skew)/1000));t.textContent=s?`${s/60|0}:${String(s%60).padStart(2,'0')}`:'时间到';t.style.fontSize=s?'':'20px'}
 setInterval(tick,250);
-function modal(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal()}
+function modal(html){delete dlg.dataset.log;dlg.innerHTML=html;if(!dlg.open)dlg.showModal()}
 dlg.addEventListener('close',()=>{if(S&&S.phase!=='night')show=false});
-function log(){modal(`<h2 style="margin-bottom:12px">组队记录</h2>${S.history.map(h=>{const y=S.players.filter(p=>h.votes[p.id]).map(p=>p.id),n=S.players.filter(p=>!h.votes[p.id]).map(p=>p.id);
-  return `<div class="h"><strong>第 ${h.quest+1} 次任务，队长 ${name(h.leader)}</strong><span>队伍：${names(h.team)}</span><span style="color:var(--good)">赞成：${names(y)||'无'}</span><span style="color:var(--evil)">反对：${names(n)||'无'}</span><span>${!h.ok?'组队被否决':h.won===null?'任务进行中':`任务${h.won?'成功':'失败'}，${h.fails} 张失败牌`}</span></div>`}).reverse().join('')||'<p class="dim">还没有投票</p>'}
-  <div class="stack" style="margin-top:14px">${S.host===S.me&&S.phase!=='end'?'<button data-do="askReset">结束这局，回到房间</button>':''}<button class="main" data-do="close">关闭</button></div>`)}
+// 记录：任务 → 第几次发车 → 队伍、票型、结果
+function log(){
+  const keep=dlg.dataset.log&&dlg.open?Object.fromEntries([...dlg.querySelectorAll('details')].map(d=>[d.dataset.k,d.open])):{},y0=dlg.dataset.log?dlg.scrollTop:0;
+  const op=(k,d)=>(k in keep?keep[k]:d)?'open':'';
+  const chips=(ids,c)=>`<span class="chips">${ids.map(i=>`<em class="${c}">${name(i)}</em>`).join('')||'<em>无</em>'}</span>`;
+  const H=S.history,cur=H.length?H.at(-1).quest:0;
+  const html=S.quests.map((need,q)=>{
+    const cars=H.filter(h=>h.quest===q);if(!cars.length)return '';
+    const run=cars.find(h=>h.ok),won=run?.won,lady=(S.ladyLog||[]).find(c=>c.quest===q);
+    const st=won===true?['成功','y']:won===false?['失败','n']:[run?'任务进行中':S.phase==='end'?'没有发成':'还在组队',''];
+    return `<details class="lq" data-k="q${q}" ${op('q'+q,true)}><summary><strong>第 ${q+1} 次任务</strong><span class="dim">${need} 人</span><b class="${st[1]}">${st[0]}</b></summary><div class="tree">
+    ${cars.map((h,i)=>{const ids=S.players.map(p=>p.id),y=ids.filter(p=>h.votes[p]),n=ids.filter(p=>!h.votes[p]),k=q+'-'+i;
+      return `<details class="lc" data-k="${k}" ${op(k,q===cur||S.phase==='end')}><summary><span class="car"><strong>第 ${i+1} 车，${name(h.leader)} 发车</strong><span class="dim">${names(h.team)}</span></span><b class="${h.ok?'y':'n'}">${h.ok?'通过':'否决'} ${y.length}:${n.length}</b></summary>
+      <dl><dt>上车</dt><dd>${chips(h.team,'t')}</dd><dt>赞成 ${y.length}</dt><dd>${chips(y,'y')}</dd><dt>反对 ${n.length}</dt><dd>${chips(n,'n')}</dd></dl></details>`}).join('')}
+    ${won==null?'':`<p class="res"><strong>任务${won?'成功':'失败'}</strong>，${run.team.length-run.fails} 张成功，${run.fails} 张失败${won&&run.fails?'（两张失败才算失败）':''}</p>`}
+    ${lady?`<p class="res seen">湖中女神：${name(lady.by)} 查验了 ${name(lady.target)}</p>`:''}</div></details>`}).join('');
+  modal(`<div class="row top lh"><h2>记录</h2><button class="small" data-do="close">关闭</button></div>${html||'<p class="dim">还没有投票</p>'}
+  ${S.phase==='end'?`<p class="res"><strong>${S.winner==='good'?'好人胜利':'坏人胜利'}</strong>，${esc(S.reason)}${S.target?`。刺客刺杀了 ${name(S.target)}`:''}</p>`:''}
+  ${S.host===S.me&&S.phase!=='end'?'<button data-do="askReset" style="width:100%;margin-top:16px">结束这局，回到房间</button>':''}`);
+  dlg.dataset.log=1;dlg.scrollTop=y0;
+}
 const nm=()=>$('#nm').value.trim();
 const DO={
   tabNew(){store.set('name',nm());home(false)},tabJoin(){store.set('name',nm());home(true)},size(v){store.set('name',nm());size=+v;home(false)},
   create(){if(!nm())return toast('先填一个名字');keep();return enter('create',{name:nm(),size})},join(){if(!nm())return toast('先填一个名字');keep();return enter('join',{name:nm(),code:$('#cd').value.trim()})},
   async share(){const url=`${location.origin}/?r=${S.code}`;try{if(navigator.share)await navigator.share({title:'阿瓦隆',text:`来玩阿瓦隆，房间号 ${S.code}`,url});else{await navigator.clipboard.writeText(url);toast('链接已复制')}}catch(e){if(e.name!=='AbortError')toast('把房间号 '+S.code+' 发给大家就行')}},
-  kick:v=>act('kick',{id:v}),cfgSize:v=>act('config',{size:+v}),talk:v=>act('config',{talk:+v}),extra:v=>act('config',{toggle:v}),start:()=>act('start'),
+  kick:v=>act('kick',{id:v}),cfgSize:v=>act('config',{size:+v}),talk:v=>act('config',{talk:+v}),lady:v=>act('config',{lady:v==='1'}),inspect:()=>act('inspect',{id:target}),extra:v=>act('config',{toggle:v}),start:()=>act('start'),
   async leave(){if(await act('leave'))quit()},peek(){show=!show;draw()},async ready(){show=false;draw();await act('ready')},
-  seat(v){if(S.phase==='assassin'){target=v;draw()}else return act('pick',{id:v})},propose:()=>act('propose'),yes:()=>act('vote',{yes:true}),no:()=>act('vote',{yes:false}),
+  seat(v){if(S.phase==='assassin'||S.phase==='lady'){target=v;draw()}else return act('pick',{id:v})},propose:()=>act('propose'),yes:()=>act('vote',{yes:true}),no:()=>act('vote',{yes:false}),
   succ:()=>act('card',{success:true}),fail:()=>act('card',{success:false}),stab:()=>act('stab',{id:target}),again:()=>act('reset'),
   card(){show=true;modal(roleCard()+'<button class="main" data-do="close" style="width:100%;margin-top:12px">盖上</button>')},log,close(){dlg.close()},
   askReset(){modal('<h2>结束这局？</h2><p style="margin:10px 0 16px">这局的进度会清空，大家回到房间。</p><div class="row"><button data-do="close">继续玩</button><button class="evil" data-do="reset">结束</button></div>')},reset(){dlg.close();return act('reset')}
