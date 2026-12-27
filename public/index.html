@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>阿瓦隆</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="阿瓦隆">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#241019">
+<link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png"><link rel="manifest" href="/manifest.json">
+<style>
+:root{color-scheme:dark;--bg:#241019;--up:#371a27;--line:#5d3445;--ink:#f7e9e4;--dim:#c9a9ad;--good:#6fb1ff;--evil:#ff5a4d;--go:#f3d9cf;--wood:#6b3140}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;-webkit-user-select:none;user-select:none}
+#app{max-width:480px;min-height:100dvh;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+h1,h2,.serif{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:900;margin:0;line-height:1.15}
+h1{font-size:52px}h2{font-size:26px}p{margin:0}.dim{color:var(--dim);font-size:14px}
+button,input{font:inherit;color:inherit;border:0;border-radius:12px;min-height:48px}
+button{background:var(--up);padding:10px 16px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button:active{opacity:.75}button:disabled{opacity:.4}:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+button.main{background:var(--go);color:#2b0f18}button.good{background:var(--good);color:#071c36}button.evil{background:var(--evil);color:#330500}
+button.small{min-height:44px;padding:6px 12px;font-size:14px}
+input{width:100%;background:var(--up);padding:10px 14px;-webkit-user-select:text;user-select:text}input::placeholder{color:#a98389}
+label{display:grid;gap:6px;font-size:14px;color:var(--dim)}label input{color:var(--ink);font-size:17px}
+.row{display:flex;gap:10px;align-items:center}.row>button{flex:1}.top{justify-content:space-between}.top button{flex:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{padding:8px 0}.seg .on{background:var(--go);color:#2b0f18}
+.stack{display:grid;gap:12px}.foot{margin-top:auto;display:grid;gap:10px}
+.art{height:min(36vh,300px);margin:0 -16px}.art svg{width:100%;height:100%;display:block}
+.table{position:relative;width:min(100%,400px);aspect-ratio:1;margin:0 auto}
+.wood{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 40% 30%,#82404f,var(--wood) 60%,#4c202d);box-shadow:0 0 0 5px #3a1721,0 10px 0 4px #190a11;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:8px}
+.time{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}.time:empty{display:none}
+.qs{display:flex;gap:5px}.q{width:33px;height:40px;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);background:#3a1721;display:grid;place-content:center;font-weight:700;padding-bottom:7px;line-height:1.05}
+.q small{font-size:9px;font-weight:600}.q.w{background:var(--good);color:#071c36}.q.l{background:var(--evil);color:#330500}.q.now{background:var(--go);color:#2b0f18}
+.seat{position:absolute;transform:translate(-50%,-50%);width:68px;min-height:62px;padding:0;background:none;display:grid;justify-items:center;gap:2px;border-radius:10px;font-size:13px;line-height:1.2}
+.seat:disabled{opacity:1}.seat i{width:42px;height:42px;border-radius:50%;background:var(--up);border:2px solid var(--line);display:grid;place-content:center;font:700 18px/1 "Songti SC","Noto Serif CJK SC",serif;position:relative}
+.seat span{max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.seat.me span{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.seat.team i{background:var(--go);color:#2b0f18;border-color:var(--go)}.seat.e i{border-color:var(--evil);box-shadow:0 0 0 2px var(--evil)}.seat.g i{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.seat.off{opacity:.45}.seat b{position:absolute;right:-9px;bottom:-5px;font:700 11px/1 -apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;padding:3px 5px;border-radius:8px;background:var(--line);color:var(--ink)}
+.seat b.y{background:var(--good);color:#071c36}.seat b.n{background:var(--evil);color:#330500}.seat b.c{right:auto;left:-9px;top:-6px;bottom:auto;background:#fff;color:#2b0f18}
+.say{text-align:center;display:grid;gap:4px}.last{background:var(--up);border-radius:12px;padding:10px 14px;text-align:center;font-size:15px}
+.pill{display:inline-block;background:var(--up);border-radius:20px;padding:4px 11px;font-size:14px}.pill.e{color:var(--evil)}.pill.g{color:var(--good)}.pills{display:flex;flex-wrap:wrap;gap:6px}
+.list{display:grid;gap:6px}.list>div{display:flex;align-items:center;gap:10px;background:var(--up);border-radius:12px;padding:4px 6px 4px 14px;min-height:48px}.list span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card{border-radius:20px;padding:26px 20px;display:grid;gap:14px;justify-items:center;text-align:center;align-content:center;min-height:340px;width:100%;background:var(--up);border:2px solid var(--line)}
+.card.g{background:#173a66;border-color:var(--good)}.card.e{background:#6d1720;border-color:var(--evil)}.card svg{width:96px;height:112px}.card h2{font-size:38px}
+.card .names{font-size:22px;font-weight:700;line-height:1.4}
+dialog{border:0;padding:16px;margin:auto;width:min(100vw - 24px,440px);max-height:88dvh;overflow:auto;border-radius:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0d0509d9}
+.h{padding:10px 0;border-top:1px solid var(--line);font-size:15px;display:grid;gap:3px}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:#fff;color:#2b0f18;padding:10px 16px;border-radius:12px;font-weight:600;width:max-content;max-width:88vw;z-index:9}#toast:empty{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main id="app"></main><dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+{
+const ROLE={merlin:['梅林','知道坏人是谁。别让刺客看出来'],percival:['派西维尔','知道梅林和莫甘娜是哪两个人，但分不清谁是谁'],servant:['亚瑟的忠臣','没有额外信息，靠发言和投票找出坏人'],
+morgana:['莫甘娜','在派西维尔眼里，你和梅林一样'],assassin:['刺客','好人赢下三次任务后，你来刺杀梅林'],mordred:['莫德雷德','梅林看不到你'],oberon:['奥伯伦','你和其他坏人互相不认识'],minion:['莫德雷德的爪牙','和同伴一起破坏任务']};
+const BAD=['morgana','assassin','mordred','oberon','minion'];
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+let S=null,es=null,skew=0,show=false,busy=false,target=null,size=8,sess=null,tt;
+try{sess=JSON.parse(store.get('avalon'))}catch{}
+const invited=(new URLSearchParams(location.search).get('r')||'').replace(/\D/g,'').slice(0,4);
+if(invited&&sess&&sess.code!==invited)sess=null;
+const toast=t=>{$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',2600)};
+const name=id=>esc(S.players.find(p=>p.id===id)?.name??'?');
+const names=a=>a.map(name).join('、');
+async function post(route,m){
+  const r=await fetch('/api/'+route,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(m)});
+  const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error),{gone:j.gone,known:true});return j;
+}
+async function act(type,m={},quiet){
+  if(!sess||busy&&!quiet)return;if(!quiet)busy=true;
+  try{await post('act',{...m,type,code:sess.code,token:sess.token});return true}
+  catch(e){if(e.gone)quit(e.message);else if(!quiet)toast(e.known?e.message:'网络不稳定，再试一次')}
+  finally{if(!quiet)busy=false}
+}
+function quit(msg){es?.close();es=null;S=null;sess=null;store.set('avalon',null);dlg.close();home();if(msg)toast(msg)}
+function connect(){
+  es?.close();if(!sess)return;
+  es=new EventSource(`/api/stream?code=${sess.code}&token=${sess.token}`);
+  es.onmessage=e=>{const n=JSON.parse(e.data);skew=n.now-Date.now();if(S?.phase!==n.phase){show=false;target=null;if(dlg.open)dlg.close()}S=n;draw()};
+  es.onerror=()=>{if(es?.readyState===2)act('ping',{},true)};
+}
+async function enter(route,m){
+  store.set('name',m.name);
+  try{sess=await post(route,m);store.set('avalon',JSON.stringify(sess));history.replaceState(null,'','/');connect()}catch(e){toast(e.known?e.message:'连不上服务器，再试一次')}
+}
+// 从 Discord 切回来时，iOS 往往已断开连接：立即重连
+let wake=null;const keep=async()=>{try{wake=await navigator.wakeLock?.request('screen')}catch{}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&sess){connect();keep()}else if(document.hidden&&show){show=false;if(dlg.open)dlg.close();if(S)draw()}});
+addEventListener('pageshow',e=>{if(e.persisted&&sess)connect()});
+setInterval(()=>act('ping',{},true),45000);
+
+const shield=(e)=>`<svg viewBox="0 0 96 112" aria-hidden="true"><path d="M6 6h84v52c0 26-20 40-42 50C26 98 6 84 6 58z" fill="${e?'#ff5a4d':'#6fb1ff'}"/><path d="M48 6h42v52c0 26-20 40-42 50z" fill="${e?'#b92e2b':'#3d7fd0'}"/>${e?'<path d="M44 20h8v52l-4 14-4-14z" fill="#fff0ea"/><path d="M30 32h36v7H30z" fill="#330500"/><path d="M44 20h8v12h-8z" fill="#330500"/>':'<path d="M24 66V36l12 12 12-20 12 20 12-12v30z" fill="#fff0ea"/><path d="M24 71h48v7H24z" fill="#fff0ea"/>'}</svg>`;
+const art=`<div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#4a1c33"/><stop offset="1" stop-color="#d9604f"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#c4584d"/><stop offset="1" stop-color="#241019"/></linearGradient></defs>
+<path d="M0 0h400v300H0z" fill="url(#s)"/><circle cx="262" cy="112" r="46" fill="#ffe2cf"/><path d="M0 168q60-46 118-20t112-14 170 26v60H0z" fill="#96384a"/>
+<path d="M96 196v-58h10v-8h8v8h8v-8h8v8h10v18h26v-46h-4v-12h8v6h8v-6h10v6h8v-6h8v12h-4v46h30v-30l12-20 12 20v72z" fill="#5a2036"/><path d="M174 110h14v86h-14zM230 128h12v68h-12zM122 138h18v58h-18z" fill="#431628"/><path d="M160 122h6v12h-6zM108 154h5v10h-5zM224 142h5v11h-5z" fill="#ffc9a3"/>
+<path d="M0 196q100-14 200-2t200-4v110H0z" fill="url(#w)"/><path d="M226 214h72M238 226h46M250 238h24" stroke="#ffd9c4" stroke-width="3" stroke-linecap="round"/>
+<path d="M0 300v-62q50-16 96 6t92 14 100 0 112-26v68z" fill="#241019"/><g transform="translate(92 170)"><path d="M-3 0h7v78h-7z" fill="#fff0ea"/><path d="M1 0h3v78h-3z" fill="#d8b3ad"/><path d="M-17-5h35v6h-35z" fill="#1a0a11"/><path d="M-3-26h7v22h-7z" fill="#1a0a11"/><circle cx=".5" cy="-30" r="6" fill="#ffe2cf"/></g><path d="M60 262q30-26 66 0z" fill="#180a10"/></svg></div>`;
+
+function home(join=!!invited){
+  const n=esc(store.get('name')||'');
+  app.innerHTML=art+`<div><h1>阿瓦隆</h1><p class="dim">线上发牌、投票、做任务，语音用 Discord</p></div>
+  <label>你的名字<input id="nm" maxlength="8" autocomplete="off" placeholder="最多 8 个字" value="${n}"></label>
+  <div class="seg"><button class="${join?'':'on'}" data-do="tabNew">开新房间</button><button class="${join?'on':''}" data-do="tabJoin">加入房间</button></div>
+  ${join?`<label>房间号<input id="cd" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 位数字" value="${invited}"></label><button class="main" data-do="join">进入房间</button>`
+  :`<div class="stack"><span class="dim">几个人玩</span><div class="seg">${[6,7,8,9,10].map(x=>`<button class="${x===size?'on':''}" data-do="size" data-v="${x}">${x}</button>`).join('')}</div></div><button class="main" data-do="create">创建房间</button>`}`;
+}
+const pills=r=>{const c={};r.forEach(x=>c[x]=(c[x]||0)+1);return `<div class="pills">${Object.keys(c).map(x=>`<span class="pill ${BAD.includes(x)?'e':'g'}">${ROLE[x][0]}${c[x]>1?' ×'+c[x]:''}</span>`).join('')}</div>`};
+function lobby(){
+  const h=S.host===S.me,left=S.size-S.players.length,d=h?'':'disabled';
+  return `<div class="row top"><div><p class="dim">房间号</p><div class="serif" style="font-size:46px">${S.code}</div></div><button data-do="share" class="small">发邀请链接</button></div>
+  <div class="list">${S.players.map(p=>`<div><span>${esc(p.name)}${p.id===S.me?'（你）':''}</span><span class="dim">${p.id===S.host?'房主':p.online?'':'离线'}</span>${h&&p.id!==S.me?`<button class="small" data-do="kick" data-v="${p.id}">移出</button>`:''}</div>`).join('')}</div>
+  <div class="stack"><span class="dim">人数</span><div class="seg">${[6,7,8,9,10].map(x=>`<button ${d||(x<S.players.length?'disabled':'')} class="${x===S.size?'on':''}" data-do="cfgSize" data-v="${x}">${x}</button>`).join('')}</div>
+  <span class="dim">每轮讨论倒计时</span><div class="seg">${[[120,'2 分'],[180,'3 分'],[300,'5 分'],[0,'不限']].map(([x,t])=>`<button ${d} class="${x===S.talk?'on':''}" data-do="talk" data-v="${x}">${t}</button>`).join('')}</div>
+  ${S.maxExtra?`<span class="dim">特殊坏人（最多 ${S.maxExtra} 个）</span><div class="seg">${['mordred','oberon'].map(x=>`<button ${d} class="${S.extra.includes(x)?'on':''}" data-do="extra" data-v="${x}">${ROLE[x][0]}</button>`).join('')}</div>`:''}
+  <span class="dim">这局的身份</span>${pills(S.roleList)}</div>
+  <div class="foot">${h?`<button class="main" data-do="start" ${left?'disabled':''}>${left?`还差 ${left} 人`:'发牌开始'}</button>`:`<p class="last">${left?`还差 ${left} 人`:'人齐了，等房主发牌'}</p>`}<button data-do="leave">退出房间</button></div>`;
+}
+function roleCard(){
+  const [n,t]=ROLE[S.role],e=S.evil,k=S.knows;
+  const lab=S.role==='merlin'?'坏人是':S.role==='percival'?'梅林和莫甘娜在这两人里':'你的坏人同伴';
+  const note=S.role==='merlin'&&S.roleList.includes('mordred')?'还有莫德雷德藏着，你看不到':e&&S.role!=='oberon'&&S.roleList.includes('oberon')?'还有奥伯伦，你们互相不认识':'';
+  return `<div class="card ${e?'e':'g'}">${shield(e)}<div><p>${e?'坏人阵营':'好人阵营'}</p><h2>${n}</h2></div><p>${t}</p>${k.length?`<div><p>${lab}</p><p class="names">${names(k)}</p></div>`:''}${note?`<p>${note}</p>`:''}</div>`;
+}
+function night(){
+  const ok=S.done.includes(S.me);
+  return `<div class="row top"><h2>查看身份</h2><div class="time" id="time"></div></div><p class="dim">别让旁边的人看到屏幕。倒计时结束后自动开始第一轮</p>
+  ${show?roleCard():`<button class="card" data-do="peek"><h2>点开看身份</h2><p class="dim">梅林、派西维尔和坏人会在牌上看到各自的信息</p></button>`}
+  <div class="foot">${show?'<button data-do="peek">盖上</button>':''}<button class="main" data-do="ready" ${ok?'disabled':''}>${ok?`等其他人（${S.done.length}/${S.size}）`:'我记住了'}</button></div>`;
+}
+function board(){
+  const n=S.players.length,mi=S.players.findIndex(p=>p.id===S.me),lead=S.leader===S.me,ph=S.phase,end=ph==='end';
+  const prev=S.last?.kind==='vote'&&(ph==='team'||ph==='quest'||end)?S.history.at(-1)?.votes:null;
+  const can=ph==='team'&&lead||ph==='assassin'&&S.assassin===S.me;
+  const seats=S.players.map((p,i)=>{
+    const a=Math.PI/2+(i-mi)*2*Math.PI/n,x=50+41.5*Math.cos(a),y=50+42*Math.sin(a);
+    const bad=end?BAD.includes(S.roles[p.id]):S.evilIds?.includes(p.id);
+    let tag=ph==='vote'||ph==='quest'&&S.done.includes(p.id)?(S.done.includes(p.id)?`<b>${ph==='vote'?'已投':'已出'}</b>`:''):prev&&p.id in prev?`<b class="${prev[p.id]?'y':'n'}">${prev[p.id]?'赞成':'反对'}</b>`:'';
+    if(end&&p.id===S.target)tag='<b class="n">被刺</b>';
+    const cls=['seat',p.id===S.me?'me':'',(target===p.id||!end&&ph!=='assassin'&&S.team.includes(p.id))?'team':'',end?(bad?'e':'g'):bad?'e':'',p.online?'':'off'].join(' ');
+    return `<button class="${cls}" style="left:${x}%;top:${y}%" data-do="seat" data-v="${p.id}" ${can&&!(ph==='assassin'&&bad)?'':'disabled'} aria-label="${esc(p.name)}"><i>${esc([...p.name][0])}${!end&&p.id===S.leader&&ph!=='assassin'?'<b class="c">队长</b>':''}${tag}</i><span>${end?ROLE[S.roles[p.id]][0].replace('亚瑟的','').replace('莫德雷德的',''):esc(p.name)}</span></button>`}).join('');
+  const qs=S.quests.map((q,i)=>`<div class="q ${i<S.results.length?(S.results[i]?'w':'l'):i===S.quest&&!end&&ph!=='assassin'?'now':''}" title="第${i+1}次任务">${q}${i===3&&S.twoFails?'<small>两败</small>':''}</div>`).join('');
+  const need=S.quests[S.quest];let say='',foot='';
+  if(ph==='team'){say=`<h2>${lead?`选 ${need} 人出任务`:`${name(S.leader)} 正在组队`}</h2><p class="dim">第 ${S.quest+1} 次任务，需要 ${need} 人${S.quest===3&&S.twoFails?'，两张失败才算失败':''}。已否决 ${S.rejects} 次，满 5 次坏人赢</p>`;
+    if(lead)foot=`<button class="main" data-do="propose" ${S.team.length===need?'':'disabled'}>${S.team.length===need?'提交，开始投票':`已选 ${S.team.length}/${need}`}</button>`}
+  if(ph==='vote'){const v=S.myVote;say=`<h2>同意这支队伍吗？</h2><p>${names(S.team)}</p><p class="dim">${v===undefined?`${S.done.length}/${n} 人已投`:`你投了${v?'赞成':'反对'}，还可以改。${S.done.length}/${n} 人已投`}</p>`;
+    foot=`<div class="row"><button class="${v===false?'':'good'}" data-do="yes">赞成</button><button class="${v===true?'':'evil'}" data-do="no">反对</button></div>`}
+  if(ph==='quest'){const on=S.team.includes(S.me),did=S.done.includes(S.me);say=`<h2>${on&&!did?'出你的任务牌':'任务进行中'}</h2><p class="dim">${names(S.team)} 出任务，已出 ${S.done.length}/${S.team.length}</p>`;
+    if(on&&!did)foot=`<div class="row"><button class="good" data-do="succ">成功</button><button class="evil" data-do="fail">失败</button></div><p class="dim" style="text-align:center">好人只能出成功，出牌后不能改</p>`}
+  if(ph==='assassin'){const a=S.assassin===S.me;say=`<h2>${a?'谁是梅林？':'刺客正在找梅林'}</h2><p class="dim">好人赢了三次任务。红圈是坏人，${a?'从好人里点一个':`由 ${name(S.assassin)} 选择`}</p>`;
+    if(a)foot=`<button class="evil" data-do="stab" ${target?'':'disabled'}>${target?`刺杀 ${name(target)}`:'先点一个人'}</button>`}
+  if(end){say=`<h2 style="color:var(--${S.winner})">${S.winner==='good'?'好人胜利':'坏人胜利'}</h2><p>${esc(S.reason)}</p><div class="list" style="text-align:left;margin-top:8px">${S.players.map(p=>`<div><span>${esc(p.name)}</span><span class="pill ${BAD.includes(S.roles[p.id])?'e':'g'}">${ROLE[S.roles[p.id]][0]}</span></div>`).join('')}</div>`;
+    foot=S.host===S.me?'<button class="main" data-do="again">再来一局</button>':'<p class="last">等房主开下一局</p>'}
+  const l=S.last,last=!l||end||ph==='vote'||ph==='assassin'?'':l.kind==='vote'?`组队${l.ok?'通过':'被否决'}：${l.yes} 赞成，${l.no} 反对`:`第 ${l.quest+1} 次任务${l.won?'成功':'失败'}，${l.fails} 张失败牌`;
+  return `<div class="row top"><button class="small" data-do="card">我的身份</button><span class="dim">房间 ${S.code}</span><button class="small" data-do="log">记录</button></div>
+  <div class="table"><div class="wood"><div class="time" id="time"></div><div class="qs">${qs}</div></div>${seats}</div>${last?`<p class="last">${last}</p>`:''}<div class="say">${say}</div><div class="foot">${foot}</div>`;
+}
+function draw(){if(!S)return;app.innerHTML=S.phase==='lobby'?lobby():S.phase==='night'?night():board();tick()}
+function tick(){const t=$('#time');if(!t||!S)return;if(!S.deadline){t.textContent='';return}
+  const s=Math.max(0,Math.ceil((S.deadline-Date.now()-skew)/1000));t.textContent=s?`${s/60|0}:${String(s%60).padStart(2,'0')}`:'时间到';t.style.fontSize=s?'':'20px'}
+setInterval(tick,250);
+function modal(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal()}
+dlg.addEventListener('close',()=>{if(S&&S.phase!=='night')show=false});
+function log(){modal(`<h2 style="margin-bottom:12px">组队记录</h2>${S.history.map(h=>{const y=S.players.filter(p=>h.votes[p.id]).map(p=>p.id),n=S.players.filter(p=>!h.votes[p.id]).map(p=>p.id);
+  return `<div class="h"><strong>第 ${h.quest+1} 次任务，队长 ${name(h.leader)}</strong><span>队伍：${names(h.team)}</span><span style="color:var(--good)">赞成：${names(y)||'无'}</span><span style="color:var(--evil)">反对：${names(n)||'无'}</span><span>${!h.ok?'组队被否决':h.won===null?'任务进行中':`任务${h.won?'成功':'失败'}，${h.fails} 张失败牌`}</span></div>`}).reverse().join('')||'<p class="dim">还没有投票</p>'}
+  <div class="stack" style="margin-top:14px">${S.host===S.me&&S.phase!=='end'?'<button data-do="askReset">结束这局，回到房间</button>':''}<button class="main" data-do="close">关闭</button></div>`)}
+const nm=()=>$('#nm').value.trim();
+const DO={
+  tabNew(){store.set('name',nm());home(false)},tabJoin(){store.set('name',nm());home(true)},size(v){store.set('name',nm());size=+v;home(false)},
+  create(){if(!nm())return toast('先填一个名字');keep();return enter('create',{name:nm(),size})},join(){if(!nm())return toast('先填一个名字');keep();return enter('join',{name:nm(),code:$('#cd').value.trim()})},
+  async share(){const url=`${location.origin}/?r=${S.code}`;try{if(navigator.share)await navigator.share({title:'阿瓦隆',text:`来玩阿瓦隆，房间号 ${S.code}`,url});else{await navigator.clipboard.writeText(url);toast('链接已复制')}}catch(e){if(e.name!=='AbortError')toast('把房间号 '+S.code+' 发给大家就行')}},
+  kick:v=>act('kick',{id:v}),cfgSize:v=>act('config',{size:+v}),talk:v=>act('config',{talk:+v}),extra:v=>act('config',{toggle:v}),start:()=>act('start'),
+  async leave(){if(await act('leave'))quit()},peek(){show=!show;draw()},async ready(){show=false;draw();await act('ready')},
+  seat(v){if(S.phase==='assassin'){target=v;draw()}else return act('pick',{id:v})},propose:()=>act('propose'),yes:()=>act('vote',{yes:true}),no:()=>act('vote',{yes:false}),
+  succ:()=>act('card',{success:true}),fail:()=>act('card',{success:false}),stab:()=>act('stab',{id:target}),again:()=>act('reset'),
+  card(){show=true;modal(roleCard()+'<button class="main" data-do="close" style="width:100%;margin-top:12px">盖上</button>')},log,close(){dlg.close()},
+  askReset(){modal('<h2>结束这局？</h2><p style="margin:10px 0 16px">这局的进度会清空，大家回到房间。</p><div class="row"><button data-do="close">继续玩</button><button class="evil" data-do="reset">结束</button></div>')},reset(){dlg.close();return act('reset')}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)DO[b.dataset.do](b.dataset.v)});
+if(sess)connect();home();
+}
+</script></body></html>
